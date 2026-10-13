@@ -2,12 +2,30 @@
 
 **SpikeMamba: Spike-Driven State Space Models for Energy-Efficient Biomedical Sequence Modeling**
 
-Accepted at MICCAI 2026.
+**MICCAI 2026** | Springer LNCS | Pages 565–575
+
+**[[Paper (PDF)](https://papers.miccai.org/miccai-2026/paper/4698_paper.pdf)]** · **[[DOI](https://doi.org/10.1007/978-3-032-38260-3_54)]**
+
+---
 
 SpikeMamba reformulates selective SSM dynamics in the spike domain, rewriting the recurrent update as an event-triggered state transition rather than a continuous dense computation. The key contributions are:
+
 - **Spike-domain SSM** implementing LIF membrane equations that replace MAC-heavy transitions with binary accumulations (Eqs. 3–5)
 - **State-Dependent Gate** that monitors instantaneous firing activity and membrane potential variance to suppress redundant updates during inactive timesteps (Eq. 6)
 - Demonstrated on 5 biosignal benchmarks: PTB-XL ECG, PTB ECG, ADFTD EEG, MIT-BIH Arrhythmia, CHB-MIT Seizure Prediction
+
+---
+
+## Paper
+
+**SpikeMamba: Spike-Driven State Space Models for Energy-Efficient Biomedical Sequence Modeling**
+
+Si Yong Lee, Ryangjin Lee, Hawon Park, Yoora Kim, Byungkon Kang, and Yoon Seok Yang.
+
+*International Conference on Medical Image Computing and Computer-Assisted Intervention (MICCAI)*, Springer, pp. 565–575, 2026.
+
+- **Paper (PDF):** https://papers.miccai.org/miccai-2026/paper/4698_paper.pdf
+- **DOI:** https://doi.org/10.1007/978-3-032-38260-3_54
 
 ---
 
@@ -43,7 +61,7 @@ Place each dataset under `./data/<DATASET>/` following the directory structure e
 
 ## Repository Structure
 
-```
+```text
 spikemamba/
 ├── mamba_ssm/
 │   ├── modules/
@@ -81,6 +99,7 @@ python train_spike_mamba.py --dataset chbmit --size large
 ```
 
 Key arguments:
+
 - `--size`: `large` (8L-512D) / `medium` (4L-256D) / `tiny` (4L-64D)
 - `--all_sizes`: train all three model sizes sequentially
 
@@ -125,29 +144,26 @@ Apache License 2.0 — see [LICENSE](LICENSE).
 
 This project builds on the following open-source code:
 
-- **[Mamba](https://github.com/state-spaces/mamba)** — the selective state space
-  model and the `mamba_ssm` package structure that SpikeMamba reformulates into
-  the spike domain (Apache 2.0).
-- **[Medformer](https://github.com/DL4mHealth/Medformer)** — the subject-independent
-  evaluation protocol and biosignal data-loading conventions used in our
-  experiments, and a baseline in our comparisons.
+- **[Mamba](https://github.com/state-spaces/mamba)** — the selective state space model and the `mamba_ssm` package structure that SpikeMamba reformulates into the spike domain (Apache 2.0).
+- **[Medformer](https://github.com/DL4mHealth/Medformer)** — the subject-independent evaluation protocol and biosignal data-loading conventions used in our experiments, and a baseline in our comparisons.
 
-The energy analysis follows the spike-vs-ANN accounting methodology of
-**Spike-Driven Transformer** (Yao et al., NeurIPS 2024 / ICLR 2024); the 45 nm
-CMOS energy constants (E_MAC = 4.6 pJ, E_AC = 0.9 pJ) are taken from
-**Horowitz** (IEEE ISSCC 2014). See the paper for full references.
+The energy analysis follows the spike-vs-ANN accounting methodology of **Spike-Driven Transformer** (Yao et al., NeurIPS 2024 / ICLR 2024); the 45 nm CMOS energy constants (E_MAC = 4.6 pJ, E_AC = 0.9 pJ) are taken from **Horowitz** (IEEE ISSCC 2014). See the paper for full references.
 
 ---
 
 ## Citation
 
-If you use SpikeMamba, please cite:
+If you use SpikeMamba in your research, please cite our MICCAI 2026 paper:
 
 ```bibtex
 @inproceedings{lee2026spikemamba,
-  title     = {SpikeMamba: Spike-Driven State Space Models for Energy-Efficient Biomedical Sequence Modeling},
-  author    = {Lee, Si Yong and Lee, Ryangjin and Park, Hawon and Kim, Yoora and Kang, Byungkon and Yang, Yoon Seok},
-  booktitle = {Medical Image Computing and Computer Assisted Intervention (MICCAI)},
-  year      = {2026}
+  title={SpikeMamba: Spike-Driven State Space Models for Energy-Efficient Biomedical Sequence Modeling},
+  author={Lee, Si Yong and Lee, Ryangjin and Park, Hawon and Kim, Yoora and Kang, Byungkon and Yang, Yoon Seok},
+  booktitle={International Conference on Medical Image Computing and Computer-Assisted Intervention},
+  pages={565--575},
+  year={2026},
+  organization={Springer},
+  doi={10.1007/978-3-032-38260-3_54},
+  url={https://doi.org/10.1007/978-3-032-38260-3_54}
 }
 ```
